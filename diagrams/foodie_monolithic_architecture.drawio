@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="foodie-monolithic" name="Monolithic Architecture">
+    <mxGraphModel dx="1331" dy="622" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#17365D;" value="FOODIE — ONLINE FOOD ORDERING APPLICATION&#xa;MONOLITHIC ARCHITECTURE" vertex="1">
+          <mxGeometry height="65" width="710" x="230" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=15;spacing=10;" value="&lt;b&gt;CUSTOMER&lt;/b&gt;&lt;br&gt;Web Browser&lt;br&gt;Uses the Foodie website" vertex="1">
+          <mxGeometry height="85" width="270" x="450" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;spacing=10;" value="&lt;b&gt;FRONTEND / PRESENTATION LAYER&lt;/b&gt;&lt;br&gt;HTML Templates • CSS • Browser UI&lt;br&gt;Registration / Login • Restaurant &amp; Menu Views&lt;br&gt;Cart • Orders • Payment • Tracking • Delivery Pages" vertex="1">
+          <mxGeometry height="125" width="480" x="345" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" parent="1" style="swimlane;html=1;rounded=1;startSize=48;horizontal=1;fillColor=#FFF2CC;swimlaneFillColor=#FFF2CC;strokeColor=#D6B656;fontSize=16;fontStyle=1;collapsible=0;childLayout=stackLayout;resizeParent=1;resizeLast=0;horizontalStack=0;whiteSpace=wrap;" value="&lt;b&gt;SINGLE FLASK APPLICATION&lt;/b&gt;&lt;br&gt;Python + Flask — all modules run together in one application" vertex="1">
+          <mxGeometry height="245" width="850" x="160" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="1. User Management&lt;br&gt;Register • Login" vertex="1">
+          <mxGeometry height="65" width="185" x="25" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="2. Restaurant Management&lt;br&gt;Restaurant information" vertex="1">
+          <mxGeometry height="65" width="185" x="230" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="3. Menu Management&lt;br&gt;Food items • Prices" vertex="1">
+          <mxGeometry height="65" width="185" x="435" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="4. Shopping Cart&lt;br&gt;Add • Update • Remove" vertex="1">
+          <mxGeometry height="65" width="185" x="640" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="5. Order Management&lt;br&gt;Place orders • Order details" vertex="1">
+          <mxGeometry height="65" width="185" x="25" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="6. Payment Management&lt;br&gt;Simulated payment • Status" vertex="1">
+          <mxGeometry height="65" width="185" x="230" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="7. Order Tracking&lt;br&gt;View order status" vertex="1">
+          <mxGeometry height="65" width="185" x="435" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" parent="flask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=13;" value="8. Delivery Management&lt;br&gt;Assign • Update delivery" vertex="1">
+          <mxGeometry height="65" width="185" x="640" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="database" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=15;spacing=8;" value="&lt;b&gt;SHARED DATABASE&lt;/b&gt;&lt;br&gt;SQLite — foodie.db&lt;br&gt;users • restaurants • menu_items&lt;br&gt;orders • order_items • payments • deliveries" vertex="1">
+          <mxGeometry height="105" width="330" x="420" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#4F81BD;" target="frontend" value="HTTP requests / responses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=2;fontSize=12;strokeColor=#4F81BD;" target="flask" value="Form submissions / rendered pages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="flask" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=2;fontSize=12;strokeColor=#9673A6;" target="database" value="SQL queries / results (SQLite)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;fontStyle=2;align=center;spacing=8;" value="MONOLITHIC DESIGN: All eight functional modules are part of one Flask application and use one shared SQLite database. The modules are not deployed as separate services." vertex="1">
+          <mxGeometry height="55" width="680" x="260" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
