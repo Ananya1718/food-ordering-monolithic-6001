@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - Foodie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🛒 My Shopping Cart</h1>
+</header>
+
+<main>
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+        <div class="card">
+            <h3>{{ item.name }}</h3>
+            <p>Price: ₹{{ item.price }}</p>
+            <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+            <form action="{{ url_for('update_cart', item_id=item.id) }}" method="POST">
+                <input type="number" name="quantity"
+                       value="{{ item.quantity }}" min="1" max="99">
+                <button name="action" value="update">Update</button>
+                <button name="action" value="remove">Remove</button>
+            </form>
+        </div>
+        {% endfor %}
+
+        <h2>Total: ₹{{ total }}</h2>
+        <form action="/place_order" method="POST">
+    <button type="submit">Place Order</button>
+</form>
+
+    {% else %}
+        <h2>Your cart is empty!</h2>
+    {% endif %}
+
+    <a href="/">Continue Shopping</a>
+</main>
+
+</body>
+</html>

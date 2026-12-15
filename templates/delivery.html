@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🚚 Delivery Management</h1>
+</header>
+
+<main>
+    <div class="card">
+        <h2>Order: {{ order.order_id }}</h2>
+
+        <p>Delivery Person: {{ order.delivery_person }}</p>
+        <p>Delivery Status: {{ order.delivery_status }}</p>
+
+        <form method="POST">
+
+            <h3>Assign Delivery Person</h3>
+
+            <input type="text" name="delivery_person"
+                   value="{{ order.delivery_person if order.delivery_person != 'Not Assigned' else '' }}"
+                   placeholder="Enter delivery person's name" required>
+
+            <h3>Update Delivery Status</h3>
+
+            <select name="delivery_status">
+                <option value="Assigned">Assigned</option>
+                <option value="Picked Up">Picked Up</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+
+            <br><br>
+            <button type="submit">Update Delivery</button>
+
+        </form>
+    </div>
+
+    <a href="/">Back to Home</a>
+</main>
+
+</body>
+</html>

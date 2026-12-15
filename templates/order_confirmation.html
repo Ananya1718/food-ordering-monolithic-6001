@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎉 Order Successful!</h1>
+    <p>Thank you for ordering with Foodie.</p>
+</header>
+
+<main>
+    <h2>Order Details</h2>
+
+    <h3>Order ID: {{ order.order_id }}</h3>
+    <p>Status: {{ order.status }}</p>
+    <p>Payment Status: {{ order.payment_status }}</p>
+
+{% if order.payment_status != "Successful" %}
+<h3>Simulated Payment</h3>
+
+<form action="{{ url_for('make_payment', order_id=order.order_id) }}"
+      method="POST">
+
+    <button name="action" value="success">
+        Simulate Successful Payment
+    </button>
+
+    <button name="action" value="failure">
+        Simulate Failed Payment
+    </button>
+
+</form>
+
+{% else %}
+<p>Payment ID: {{ order.payment_id }}</p>
+<h2>Payment Completed! ✅</h2>
+{% endif %}
+
+    {% for item in order["items"] %}
+    <div class="card">
+        <h3>{{ item.name }}</h3>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Subtotal: ₹{{ item.subtotal }}</p>
+    </div>
+    {% endfor %}
+
+    <h2>Total: ₹{{ order.total }}</h2>
+
+    <a href="/orders">View My Orders</a>
+    <br><br>
+    <a href="/">Back to Home</a>
+</main>
+
+</body>
+</html>

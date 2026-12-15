@@ -1,0 +1,51 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff8f0;
+    text-align: center;
+}
+
+header {
+    background: #ff7043;
+    color: white;
+    padding: 25px;
+}
+
+main {
+    padding: 60px 20px;
+}
+
+button {
+    background: #ff7043;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.restaurants {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.card a {
+    display: inline-block;
+    background: #ff7043;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
